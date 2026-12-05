@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Devesh Tiwari — Research Lab</title>
+    <meta name="description"
+        content="Devesh Tiwari — B.Tech AIE Student & Researcher. An interactive research lab portfolio." />
+    <link rel="stylesheet" href="index.css"
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet" />
+  
+    
+      
+</head>
+
+<body>
+    <div class="grain" aria-hidden="true"></div>
+
+    <main class="lab-viewport" id="viewport" aria-label="Devesh Tiwari Research Lab">
+        <div class="room-ceiling" aria-hidden="true"></div>
+        <div class="ceiling-vents left" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="ceiling-vents right" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="room-walls" aria-hidden="true">
+            <div class="wall-left"></div>
+            <div class="wall-divider"></div>
+            <div class="wall-right"></div>
+        </div>
+        <div class="room-floor" aria-hidden="true"></div>
+        <div class="vignette" aria-hidden="true"></div>
+
+        <!-- HUD -->
+        <header class="hud">
+            <div class="brand">
+                <div class="brand-mark">DT</div>
+                <div class="brand-txt">
+                    <b>Devesh Tiwari</b>
+                    <span>B.Tech AIE Student · Researcher</span>
+                </div>
+            </div>
+            <div class="hud-right">
+                <div class="pill hide-sm mono"><span class="dot"></span><span id="hudMode">DAY LAB</span></div>
+                <button class="icon-btn" id="bulbBtn" aria-label="Toggle day/night lab"
+                    title="Toggle Day / Night">💡</button>
+            </div>
+        </header>
+
+        <section class="room-stage" aria-label="Laboratory stations">
+            <!-- FAN -->
+            <div class="lab-object obj-fan" id="obj-fan" role="button" tabindex="0"
+                aria-label="Ceiling Fan — click to cycle speed">
+                <span class="tooltip">Ceiling Fan<small id="fanTip">Speed: LOW — click to cycle</small></span>
+                <svg viewBox="0 0 240 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="98" y="0" width="44" height="9" rx="3" fill="var(--g-700)" />
+                    <rect x="116" y="9" width="8" height="42" fill="var(--g-600)" />
+                    <g class="fan-blades" id="fanBlades">
+                        <path d="M110 60 L16 54 C10 54 8 64 15 66 L110 67 Z" fill="var(--g-400)" stroke="var(--g-600)"
+                            stroke-width="1.5" />
+                        <path d="M130 60 L224 54 C230 54 232 64 225 66 L130 67 Z" fill="var(--g-400)"
+                            stroke="var(--g-600)" stroke-width="1.5" />
+                        <ellipse cx="120" cy="66" rx="26" ry="5.5" fill="var(--g-600)" />
+                    </g>
+                    <ellipse cx="120" cy="60" rx="20" ry="10" fill="var(--g-700)" />
+                    <ellipse cx="120" cy="63" rx="12" ry="5" fill="var(--g-500)" />
+                </svg>
+            </div>
+
+            <!-- BULB -->
+            <div class="lab-object obj-bulb" id="obj-bulb" role="button" tabindex="0"
+                aria-label="Edison bulb — toggle day/night">
+                <span class="tooltip">Lab Light<small id="bulbTip">Click for Night Lab</small></span>
+                <svg viewBox="0 0 110 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="55" y1="0" x2="55" y2="52" stroke="var(--g-700)" stroke-width="3.5" />
+                    <rect x="44" y="52" width="22" height="19" rx="4" fill="var(--g-600)" />
+                    <g class="pull-chain">
+                        <line x1="66" y1="64" x2="77" y2="64" stroke="var(--g-600)" stroke-width="2" />
+                        <line x1="77" y1="64" x2="77" y2="122" stroke="var(--g-600)" stroke-width="1.8"
+                            stroke-dasharray="3 3" />
+                        <circle cx="77" cy="128" r="5" fill="var(--g-500)" />
+                    </g>
+                    <path
+                        d="M44 71 C30 79 28 103 36 117 C42 127 46 132 55 132 C64 132 68 127 74 117 C82 103 80 79 66 71 Z"
+                        fill="var(--g-200)" stroke="var(--g-600)" stroke-width="2" />
+                    <path d="M48 73 L48 99 L52 93 L55 105 L58 93 L62 99 L62 73" stroke="var(--g-600)" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </div>
+
+            <!-- POSTER (Awards) -->
+            <div class="lab-object obj-poster" id="obj-poster" data-station="awards" role="button" tabindex="0"
+                aria-label="Wall board — education and awards">
+                <span class="tooltip">Credentials &amp; Awards<small>B.Tech, ISRO &amp; Honors</small></span>
+                <svg viewBox="0 0 140 165" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="6" y="4" width="128" height="10" rx="3" fill="var(--g-400)" />
+                    <rect x="12" y="14" width="116" height="145" fill="var(--g-100)" stroke="var(--g-400)"
+                        stroke-width="2" />
+                    <rect x="22" y="26" width="96" height="14" rx="2" fill="var(--g-300)" />
+                    <rect x="22" y="48" width="42" height="96" rx="2" fill="var(--g-300)" />
+                    <rect x="72" y="48" width="46" height="32" rx="2" fill="var(--g-300)" />
+                    <rect x="72" y="88" width="46" height="56" rx="2" fill="var(--g-300)" />
+                    <circle cx="43" cy="96" r="14" fill="none" stroke="var(--g-500)" stroke-width="2" />
+                    <path d="M43 86 l4 8 9 1 -6 6 1 9 -8-4 -8 4 1-9 -6-6 9-1 z" fill="var(--g-500)" />
+                </svg>
+            </div>
+
+            <!-- DECOR SHELF -->
+            <div class="decor-shelf" aria-hidden="true">
+                <svg viewBox="0 0 120 145" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M26 26 C18 12 34 6 38 22 C44 8 58 14 46 28 Z" fill="var(--g-500)" />
+                    <rect x="26" y="26" width="22" height="24" rx="2" fill="var(--g-400)" />
+                    <rect x="62" y="16" width="11" height="34" rx="1.5" fill="var(--g-600)" />
+                    <rect x="75" y="16" width="11" height="34" rx="1.5" fill="var(--g-500)" />
+                    <rect x="88" y="16" width="11" height="34" rx="1.5" fill="var(--g-600)" />
+                    <rect x="8" y="50" width="104" height="7" rx="2" fill="var(--g-300)" />
+                    <rect x="16" y="68" width="11" height="34" rx="1.5" fill="var(--g-600)" />
+                    <rect x="29" y="68" width="11" height="34" rx="1.5" fill="var(--g-500)" />
+                    <rect x="42" y="68" width="11" height="34" rx="1.5" fill="var(--g-600)" />
+                    <rect x="55" y="68" width="11" height="34" rx="1.5" fill="var(--g-500)" />
+                    <rect x="68" y="68" width="11" height="34" rx="1.5" fill="var(--g-600)" />
+                    <rect x="81" y="68" width="11" height="34" rx="1.5" fill="var(--g-500)" />
+                    <rect x="8" y="102" width="104" height="7" rx="2" fill="var(--g-300)" />
+                </svg>
+            </div>
+
+            <!-- DESK (Contact) -->
+            <div class="lab-object obj-desk" id="obj-desk" data-station="contact" role="button" tabindex="0"
+                aria-label="Desk with monitor — contact">
+                <span class="tooltip">Comms &amp; Links<small>GitHub, Scholar, LinkedIn &amp; Email</small></span>
+                <svg viewBox="0 0 420 265" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M72 134 L72 90 L108 58" stroke="var(--g-400)" stroke-width="5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <path d="M104 46 L132 64 L118 82 L94 60 Z" fill="var(--g-300)" />
+                    <rect x="176" y="54" width="112" height="68" rx="4" fill="var(--g-800)" />
+                    <rect x="184" y="62" width="96" height="6" rx="2" fill="var(--g-500)" />
+                    <rect x="184" y="74" width="72" height="5" rx="2" fill="var(--g-600)" />
+                    <rect x="184" y="85" width="84" height="5" rx="2" fill="var(--g-600)" />
+                    <rect x="220" y="122" width="24" height="12" fill="var(--g-700)" />
+                    <rect x="206" y="130" width="52" height="5" rx="2" fill="var(--g-800)" />
+                    <rect x="10" y="135" width="335" height="14" fill="var(--g-100)" stroke="var(--g-300)"
+                        stroke-width="1" />
+                    <rect x="10" y="149" width="50" height="106" fill="var(--g-300)" />
+                    <rect x="60" y="149" width="96" height="106" fill="var(--g-100)" stroke="var(--g-300)"
+                        stroke-width="1" />
+                    <line x1="60" y1="184" x2="156" y2="184" stroke="var(--g-300)" stroke-width="2" />
+                    <line x1="60" y1="219" x2="156" y2="219" stroke="var(--g-300)" stroke-width="2" />
+                    <rect x="98" y="164" width="20" height="4" rx="2" fill="var(--g-700)" />
+                    <rect x="98" y="199" width="20" height="4" rx="2" fill="var(--g-700)" />
+                    <rect x="98" y="234" width="20" height="4" rx="2" fill="var(--g-700)" />
+                    <rect x="156" y="149" width="174" height="36" fill="var(--g-800)" />
+                    <rect x="296" y="108" width="76" height="96" rx="6" fill="var(--g-800)" />
+                    <rect x="296" y="108" width="10" height="96" rx="3" fill="var(--g-500)" />
+                    <rect x="234" y="196" width="128" height="14" rx="4" fill="var(--g-800)" />
+                    <rect x="252" y="168" width="38" height="8" rx="4" fill="var(--g-500)" />
+                    <line x1="274" y1="210" x2="254" y2="256" stroke="var(--g-800)" stroke-width="8"
+                        stroke-linecap="round" />
+                    <line x1="312" y1="210" x2="306" y2="256" stroke="var(--g-800)" stroke-width="8"
+                        stroke-linecap="round" />
+                    <line x1="344" y1="210" x2="362" y2="256" stroke="var(--g-800)" stroke-width="8"
+                        stroke-linecap="round" />
+                </svg>
+            </div>
+
+            <!-- WHITEBOARD (About) -->
+            <div class="lab-object obj-board" id="obj-board" data-station="about" role="button" tabindex="0"
+                aria-label="Whiteboard — about and research">
+                <span class="tooltip">About &amp; Research<small>First-principles math &amp; AI</small></span>
+                <svg viewBox="0 0 320 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="4" y="4" width="312" height="167" rx="4" fill="var(--g-400)" stroke="var(--g-500)"
+                        stroke-width="1" />
+                    <rect x="13" y="13" width="294" height="149" fill="var(--g-100)" />
+                    <g stroke="var(--g-500)" stroke-width="2" fill="none" stroke-linecap="round">
+                        <circle cx="46" cy="58" r="14" />
+                        <rect x="42" y="34" width="8" height="10" />
+                        <path d="M74 58 H88 M81 51 V65" />
+                        <path d="M104 36 H114 L124 72 H94 Z" />
+                        <path d="M138 54 H150 M138 62 H150" />
+                        <polygon points="88,136 168,136 168,90" />
+                        <polygon points="222,36 236,44 236,60 222,68 208,60 208,44" />
+                        <polygon points="250,36 264,44 264,60 250,68 236,60 236,44" />
+                        <polygon points="236,60 250,68 250,84 236,92 222,84 222,68" />
+                        <circle cx="218" cy="110" r="8" />
+                        <circle cx="252" cy="128" r="14" />
+                        <circle cx="214" cy="138" r="6" />
+                        <line x1="225" y1="114" x2="240" y2="122" />
+                        <line x1="220" y1="136" x2="238" y2="132" />
+                    </g>
+                </svg>
+            </div>
+
+            <!-- CABINET (Publications) -->
+            <div class="lab-object obj-cabinet" id="obj-cabinet" data-station="publications" role="button" tabindex="0"
+                aria-label="Cabinet — publications and patents">
+                <span class="tooltip">Publications &amp; Patents<small>Journal, Patent &amp; tracks</small></span>
+                <svg viewBox="0 0 260 405" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="4" y="4" width="252" height="384" rx="3" fill="var(--g-400)" stroke="var(--g-500)"
+                        stroke-width="1" />
+                    <rect x="18" y="388" width="26" height="14" fill="var(--g-600)" />
+                    <rect x="216" y="388" width="26" height="14" fill="var(--g-600)" />
+                    <rect x="16" y="18" width="108" height="354" fill="var(--g-700)" />
+                    <rect x="136" y="18" width="108" height="354" fill="var(--g-700)" />
+                    <g fill="var(--g-500)">
+                        <rect x="24" y="28" width="14" height="66" />
+                        <rect x="56" y="24" width="16" height="70" />
+                        <rect x="74" y="38" width="12" height="56" />
+                    </g>
+                    <rect x="16" y="94" width="228" height="9" fill="var(--g-600)" />
+                    <g fill="var(--g-400)">
+                        <rect x="22" y="122" width="14" height="52" />
+                        <rect x="38" y="122" width="14" height="52" />
+                        <rect x="54" y="122" width="14" height="52" />
+                        <rect x="70" y="122" width="14" height="52" />
+                        <rect x="86" y="122" width="14" height="52" />
+                    </g>
+                    <rect x="172" y="126" width="24" height="48" rx="4" fill="var(--g-300)" />
+                    <rect x="164" y="168" width="40" height="6" fill="var(--g-500)" />
+                    <rect x="16" y="174" width="228" height="9" fill="var(--g-600)" />
+                    <circle cx="164" cy="238" r="16" fill="var(--g-400)" />
+                    <circle cx="210" cy="238" r="16" fill="var(--g-300)" />
+                    <rect x="16" y="256" width="228" height="9" fill="var(--g-600)" />
+                    <g fill="var(--g-500)">
+                        <rect x="24" y="294" width="16" height="66" />
+                        <rect x="42" y="294" width="16" height="66" />
+                        <rect x="180" y="294" width="16" height="66" />
+                        <rect x="200" y="294" width="16" height="66" />
+                    </g>
+                    <polygon points="16,18 90,18 16,140" fill="#ffffff" opacity="0.06" />
+                    <polygon points="136,18 210,18 136,140" fill="#ffffff" opacity="0.06" />
+                    <rect x="118" y="182" width="5" height="32" rx="2" fill="var(--g-900)" />
+                    <rect x="137" y="182" width="5" height="32" rx="2" fill="var(--g-900)" />
+                </svg>
+            </div>
+
+            <!-- SHELF (Tech Stack) -->
+            <div class="lab-object obj-shelf" id="obj-shelf" data-station="stack" role="button" tabindex="0"
+                aria-label="Flask shelf — tech stack">
+                <span class="tooltip">Tech Stack &amp; Instruments<small>Python, PyTorch, Jetson…</small></span>
+                <svg viewBox="0 0 265 405" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="6" y="4" width="10" height="396" fill="var(--g-400)" />
+                    <rect x="249" y="4" width="10" height="396" fill="var(--g-400)" />
+                    <rect x="6" y="54" width="253" height="8" fill="var(--g-400)" />
+                    <rect x="6" y="168" width="253" height="8" fill="var(--g-400)" />
+                    <rect x="6" y="276" width="253" height="8" fill="var(--g-400)" />
+                    <rect x="6" y="384" width="253" height="8" fill="var(--g-400)" />
+                    <rect x="30" y="24" width="66" height="30" rx="3" stroke="var(--g-400)" stroke-width="3"
+                        fill="none" />
+                    <rect x="38" y="20" width="10" height="30" rx="4" fill="var(--g-300)" />
+                    <rect x="56" y="20" width="10" height="30" rx="4" fill="var(--g-300)" />
+                    <rect x="74" y="20" width="10" height="30" rx="4" fill="var(--g-300)" />
+                    <path d="M126 16 H134 L148 54 H112 Z" fill="var(--g-300)" />
+                    <path d="M172 16 H180 L194 54 H158 Z" fill="var(--g-400)" />
+                    <path d="M216 16 H224 L238 54 H202 Z" fill="var(--g-300)" />
+                    <path d="M40 110 H50 L68 168 H22 Z" fill="var(--g-300)" />
+                    <path d="M98 110 H108 L126 168 H80 Z" fill="var(--g-400)" />
+                    <circle cx="174" cy="140" r="20" fill="var(--g-300)" />
+                    <circle cx="222" cy="140" r="20" fill="var(--g-400)" />
+                    <line x1="146" y1="138" x2="246" y2="138" stroke="var(--g-700)" stroke-width="3" />
+                    <path d="M58 218 H68 L86 276 H40 Z" fill="var(--g-300)" />
+                    <path d="M124 218 H134 L152 276 H106 Z" fill="var(--g-400)" />
+                    <rect x="174" y="244" width="66" height="32" rx="3" stroke="var(--g-400)" stroke-width="3"
+                        fill="none" />
+                    <rect x="184" y="236" width="10" height="34" rx="4" fill="var(--g-300)" />
+                    <rect x="202" y="236" width="10" height="34" rx="4" fill="var(--g-300)" />
+                    <rect x="220" y="236" width="10" height="34" rx="4" fill="var(--g-300)" />
+                    <circle cx="52" cy="360" r="20" fill="var(--g-400)" />
+                    <circle cx="106" cy="360" r="20" fill="var(--g-300)" />
+                    <circle cx="160" cy="360" r="20" fill="var(--g-400)" />
+                    <circle cx="214" cy="360" r="20" fill="var(--g-300)" />
+                </svg>
+            </div>
+
+            <!-- WORKBENCH (Projects) -->
+            <div class="lab-object obj-bench" id="obj-bench" data-station="projects" role="button" tabindex="0"
+                aria-label="Lab workbench — projects">
+                <span class="tooltip">Lab Workbench — Projects<small>Green-Link, ARGUS, StructSense…</small></span>
+                <svg viewBox="0 0 580 265" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="34" y="128" width="54" height="8" rx="3" fill="var(--g-400)" />
+                    <path d="M50 128 C38 110 42 84 62 76" stroke="var(--g-400)" stroke-width="8" stroke-linecap="round"
+                        fill="none" />
+                    <rect x="52" y="64" width="18" height="36" rx="3" transform="rotate(-14 52 64)"
+                        fill="var(--g-800)" />
+                    <rect x="44" y="106" width="32" height="6" fill="var(--g-600)" />
+                    <path d="M110 86 H118 L134 136 H94 Z" fill="var(--g-300)" />
+                    <path d="M158 86 H166 L182 136 H142 Z" fill="var(--g-400)" />
+                    <path d="M206 86 H214 L230 136 H190 Z" fill="var(--g-300)" />
+                    <rect x="242" y="130" width="76" height="6" fill="var(--g-700)" />
+                    <rect x="296" y="42" width="6" height="88" fill="var(--g-700)" />
+                    <rect x="260" y="54" width="44" height="5" fill="var(--g-700)" />
+                    <path d="M274 126 C264 114 274 96 274 96 C274 96 284 114 274 126 Z" fill="var(--g-500)" />
+                    <rect x="264" y="124" width="20" height="8" rx="2" fill="var(--g-700)" />
+                    <path d="M270 54 H278 L296 98 H252 Z" fill="var(--g-400)" />
+                    <path d="M274 54 C284 16 346 16 364 56" stroke="var(--g-400)" stroke-width="2.5"
+                        stroke-dasharray="4 3" fill="none" />
+                    <path d="M416 56 C432 24 476 24 494 82" stroke="var(--g-400)" stroke-width="2.5"
+                        stroke-dasharray="4 3" fill="none" />
+                    <circle cx="364" cy="108" r="24" fill="var(--g-400)" />
+                    <rect x="358" y="64" width="12" height="24" fill="#fff" opacity="0.5" />
+                    <circle cx="416" cy="108" r="24" fill="var(--g-300)" />
+                    <rect x="410" y="64" width="12" height="24" fill="#fff" opacity="0.5" />
+                    <line x1="334" y1="98" x2="446" y2="98" stroke="var(--g-700)" stroke-width="3" />
+                    <rect x="466" y="102" width="76" height="34" rx="3" stroke="var(--g-400)" stroke-width="3"
+                        fill="none" />
+                    <rect x="478" y="92" width="11" height="40" rx="4" fill="var(--g-500)" />
+                    <rect x="498" y="92" width="11" height="40" rx="4" fill="var(--g-400)" />
+                    <rect x="518" y="92" width="11" height="40" rx="4" fill="var(--g-500)" />
+                    <rect x="4" y="136" width="572" height="16" fill="var(--g-100)" stroke="var(--g-300)"
+                        stroke-width="1" />
+                    <rect x="22" y="152" width="536" height="34" fill="var(--g-300)" />
+                    <rect x="30" y="186" width="14" height="72" fill="var(--g-500)" />
+                    <rect x="536" y="186" width="14" height="72" fill="var(--g-500)" />
+                </svg>
+            </div>
+        </section>
+
+        <!-- DOCK -->
+        <nav class="dock-wrap" aria-label="Lab console">
+            <div class="dock">
+                <button class="dock-btn" data-open="projects">🧪 <span>Projects</span></button>
+                <button class="dock-btn" data-open="publications">📚 <span>Publications</span></button>
+                <button class="dock-btn" data-open="stack">🎛️ <span>Tech Stack</span></button>
+                <button class="dock-btn" data-open="awards">🏆 <span>Awards</span></button>
+                <button class="dock-btn" data-open="about">📐 <span>About</span></button>
+                <button class="dock-btn" data-open="contact">📡 <span>Contact</span></button>
+                <div class="dock-divider"></div>
+                <button class="dock-btn dock-toggle" id="dockBulb" aria-label="Toggle day/night">💡 <span
+                        id="dockBulbLabel">DAY</span></button>
+                <button class="dock-btn dock-toggle" id="dockFan" aria-label="Cycle fan">🌀 <span
+                        id="dockFanLabel">LOW</span></button>
+            </div>
+        </nav>
+    </main>
+
+    <!-- DOSSIER MODAL -->
+    <div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+        <div class="dossier">
+            <div class="dossier-head">
+                <div class="dossier-id">
+                    <div class="dossier-ico" id="dIcon">🧪</div>
+                    <div>
+                        <div class="dossier-kicker mono" id="dKicker">STATION</div>
+                        <h2 class="dossier-title" id="dTitle">Lab Dossier</h2>
+                    </div>
+                </div>
+                <button class="dossier-close" id="dClose" aria-label="Close">&times;</button>
+            </div>
+            <div class="dossier-body" id="dBody"></div>
+        </div>
+    </div>
+
+    <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="index.js" type="module"></script>
+    <script>(function () { function c() { var b = a.contentDocument || (a.contentWindow && a.contentWindow.document); 
+        if (b) { var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'a6540428eb5947ca',t:'MTc5NjQ4MzgzMQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6540428eb5947ca',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);"; 
+        b.getElementsByTagName('head')[0].appendChild(d) } } if (document.body) 
+        { var a = document.createElement('iframe'); a.height = 1; a.width = 1; a.style.position = 'absolute'; a.style.top = 0; a.style.left = 0; a.style.border = 'none'; a.style.visibility = 'hidden'; document.body.appendChild(a); if ('loading' !== document.readyState) c(); else if (window.addEventListener) document.addEventListener('DOMContentLoaded', c); else { var e = document.onreadystatechange || function () { }; document.onreadystatechange = function (b) 
+        { e(b); 'loading' !== document.readyState && (document.onreadystatechange = e, c()) } } } })();
+        </script>
+</body>
+
+</html>
