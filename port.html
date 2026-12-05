@@ -1,21 +1,19 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="day">
+<html lang="en" data-theme="night">
 
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Devesh Tiwari — Research Lab</title>
     <meta name="description"
-        content="Devesh Tiwari — B.Tech AIE Student & Researcher. An interactive research lab portfolio." />
-    <link rel="stylesheet" href="index.css"
+        content="Devesh Tiwari — B.Tech AIE Student . An interactive  portfolio." />
+    <meta name="theme-color" content="#0b0c1d" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
         rel="stylesheet" />
-  
-    
-      
+    <link rel="stylesheet" href="index.css" />
 </head>
 
 <body>
@@ -30,20 +28,26 @@
             <div class="wall-divider"></div>
             <div class="wall-right"></div>
         </div>
+        <div class="neon-strip" aria-hidden="true"></div>
         <div class="room-floor" aria-hidden="true"></div>
+        <div class="ambient" aria-hidden="true"></div>
+        <div class="particles" id="particles" aria-hidden="true"></div>
         <div class="vignette" aria-hidden="true"></div>
 
         <!-- HUD -->
         <header class="hud">
             <div class="brand">
-                <div class="brand-mark">DT</div>
+                <div class="brand-mark"><img src="/home/devesh/Desktop/portfolio/ptf/Profile_photo.png" alt="Brand Logo"></div>
                 <div class="brand-txt">
                     <b>Devesh Tiwari</b>
                     <span>B.Tech AIE Student · Researcher</span>
                 </div>
             </div>
             <div class="hud-right">
-                <div class="pill hide-sm mono"><span class="dot"></span><span id="hudMode">DAY LAB</span></div>
+                <div class="pill hide-sm mono train-pill" title="A model is training on the desk monitor">
+                    <span class="dot live"></span>MODEL TRAINING · <b id="hudAcc">acc 0.0%</b>
+                </div>
+                <div class="pill hide-sm mono"><span class="dot"></span><span id="hudMode">NIGHT LAB</span></div>
                 <button class="icon-btn" id="bulbBtn" aria-label="Toggle day/night lab"
                     title="Toggle Day / Night">💡</button>
             </div>
@@ -65,14 +69,14 @@
                         <ellipse cx="120" cy="66" rx="26" ry="5.5" fill="var(--g-600)" />
                     </g>
                     <ellipse cx="120" cy="60" rx="20" ry="10" fill="var(--g-700)" />
-                    <ellipse cx="120" cy="63" rx="12" ry="5" fill="var(--g-500)" />
+                    <ellipse cx="120" cy="63" rx="12" ry="5" fill="var(--c-cyan)" opacity=".85" class="fan-led" />
                 </svg>
             </div>
 
             <!-- BULB -->
             <div class="lab-object obj-bulb" id="obj-bulb" role="button" tabindex="0"
                 aria-label="Edison bulb — toggle day/night">
-                <span class="tooltip">Lab Light<small id="bulbTip">Click for Night Lab</small></span>
+                <span class="tooltip">Lab Light<small id="bulbTip">Click for Day Lab</small></span>
                 <svg viewBox="0 0 110 170" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <line x1="55" y1="0" x2="55" y2="52" stroke="var(--g-700)" stroke-width="3.5" />
                     <rect x="44" y="52" width="22" height="19" rx="4" fill="var(--g-600)" />
@@ -80,153 +84,280 @@
                         <line x1="66" y1="64" x2="77" y2="64" stroke="var(--g-600)" stroke-width="2" />
                         <line x1="77" y1="64" x2="77" y2="122" stroke="var(--g-600)" stroke-width="1.8"
                             stroke-dasharray="3 3" />
-                        <circle cx="77" cy="128" r="5" fill="var(--g-500)" />
+                        <circle cx="77" cy="128" r="5" fill="var(--c-amber)" />
                     </g>
-                    <path
+                    <path class="bulb-glass"
                         d="M44 71 C30 79 28 103 36 117 C42 127 46 132 55 132 C64 132 68 127 74 117 C82 103 80 79 66 71 Z"
-                        fill="var(--g-200)" stroke="var(--g-600)" stroke-width="2" />
-                    <path d="M48 73 L48 99 L52 93 L55 105 L58 93 L62 99 L62 73" stroke="var(--g-600)" stroke-width="2.2"
+                        stroke="var(--g-600)" stroke-width="2" />
+                    <path class="filament" d="M48 73 L48 99 L52 93 L55 105 L58 93 L62 99 L62 73" stroke-width="2.2"
                         stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
             </div>
 
             <!-- POSTER (Awards) -->
             <div class="lab-object obj-poster" id="obj-poster" data-station="awards" role="button" tabindex="0"
-                aria-label="Wall board — education and awards">
+                style="--st: var(--c-amber)" aria-label="Wall board — education and awards">
                 <span class="tooltip">Credentials &amp; Awards<small>B.Tech, ISRO &amp; Honors</small></span>
                 <svg viewBox="0 0 140 165" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="6" y="4" width="128" height="10" rx="3" fill="var(--g-400)" />
-                    <rect x="12" y="14" width="116" height="145" fill="var(--g-100)" stroke="var(--g-400)"
+                    <rect x="6" y="4" width="128" height="10" rx="3" fill="var(--c-amber)" />
+                    <rect x="12" y="14" width="116" height="145" fill="var(--g-100)" stroke="var(--c-amber)"
                         stroke-width="2" />
-                    <rect x="22" y="26" width="96" height="14" rx="2" fill="var(--g-300)" />
-                    <rect x="22" y="48" width="42" height="96" rx="2" fill="var(--g-300)" />
-                    <rect x="72" y="48" width="46" height="32" rx="2" fill="var(--g-300)" />
-                    <rect x="72" y="88" width="46" height="56" rx="2" fill="var(--g-300)" />
-                    <circle cx="43" cy="96" r="14" fill="none" stroke="var(--g-500)" stroke-width="2" />
-                    <path d="M43 86 l4 8 9 1 -6 6 1 9 -8-4 -8 4 1-9 -6-6 9-1 z" fill="var(--g-500)" />
+                    <rect x="22" y="26" width="96" height="14" rx="2" fill="var(--c-amber)" opacity=".35" />
+                    <rect x="22" y="48" width="42" height="96" rx="2" fill="var(--c-violet)" opacity=".22" />
+                    <rect x="72" y="48" width="46" height="32" rx="2" fill="var(--c-cyan)" opacity=".25" />
+                    <rect x="72" y="88" width="46" height="56" rx="2" fill="var(--c-rose)" opacity=".22" />
+                    <rect x="78" y="96" width="34" height="4" rx="2" fill="var(--c-rose)" opacity=".6" />
+                    <rect x="78" y="106" width="26" height="4" rx="2" fill="var(--c-rose)" opacity=".45" />
+                    <rect x="78" y="56" width="30" height="4" rx="2" fill="var(--c-cyan)" opacity=".7" />
+                    <circle cx="43" cy="96" r="14" fill="none" stroke="var(--c-amber)" stroke-width="2" />
+                    <path class="star" d="M43 86 l4 8 9 1 -6 6 1 9 -8-4 -8 4 1-9 -6-6 9-1 z" fill="var(--c-amber)" />
                 </svg>
             </div>
 
             <!-- DECOR SHELF -->
             <div class="decor-shelf" aria-hidden="true">
                 <svg viewBox="0 0 120 145" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M26 26 C18 12 34 6 38 22 C44 8 58 14 46 28 Z" fill="var(--g-500)" />
+                    <path class="leaf" d="M26 26 C18 12 34 6 38 22 C44 8 58 14 46 28 Z" fill="var(--c-emerald)" />
                     <rect x="26" y="26" width="22" height="24" rx="2" fill="var(--g-400)" />
-                    <rect x="62" y="16" width="11" height="34" rx="1.5" fill="var(--g-600)" />
-                    <rect x="75" y="16" width="11" height="34" rx="1.5" fill="var(--g-500)" />
-                    <rect x="88" y="16" width="11" height="34" rx="1.5" fill="var(--g-600)" />
+                    <rect x="62" y="16" width="11" height="34" rx="1.5" fill="var(--c-violet)" />
+                    <rect x="75" y="16" width="11" height="34" rx="1.5" fill="var(--c-cyan)" />
+                    <rect x="88" y="16" width="11" height="34" rx="1.5" fill="var(--c-rose)" />
                     <rect x="8" y="50" width="104" height="7" rx="2" fill="var(--g-300)" />
-                    <rect x="16" y="68" width="11" height="34" rx="1.5" fill="var(--g-600)" />
-                    <rect x="29" y="68" width="11" height="34" rx="1.5" fill="var(--g-500)" />
-                    <rect x="42" y="68" width="11" height="34" rx="1.5" fill="var(--g-600)" />
-                    <rect x="55" y="68" width="11" height="34" rx="1.5" fill="var(--g-500)" />
-                    <rect x="68" y="68" width="11" height="34" rx="1.5" fill="var(--g-600)" />
-                    <rect x="81" y="68" width="11" height="34" rx="1.5" fill="var(--g-500)" />
+                    <rect x="16" y="68" width="11" height="34" rx="1.5" fill="var(--c-amber)" />
+                    <rect x="29" y="68" width="11" height="34" rx="1.5" fill="var(--c-blue)" />
+                    <rect x="42" y="68" width="11" height="34" rx="1.5" fill="var(--c-emerald)" />
+                    <rect x="55" y="68" width="11" height="34" rx="1.5" fill="var(--c-violet)" />
+                    <rect x="68" y="68" width="11" height="34" rx="1.5" fill="var(--c-rose)" />
+                    <rect x="81" y="68" width="11" height="34" rx="1.5" fill="var(--c-cyan)" />
                     <rect x="8" y="102" width="104" height="7" rx="2" fill="var(--g-300)" />
                 </svg>
             </div>
 
-            <!-- DESK (Contact) -->
+            <!-- DESK (Contact) + LIVE TRAINING MONITOR -->
             <div class="lab-object obj-desk" id="obj-desk" data-station="contact" role="button" tabindex="0"
-                aria-label="Desk with monitor — contact">
+                style="--st: var(--c-cyan)" aria-label="Desk with monitor — contact">
                 <span class="tooltip">Comms &amp; Links<small>GitHub, Scholar, LinkedIn &amp; Email</small></span>
                 <svg viewBox="0 0 420 265" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="progGrad" x1="0" x2="1" y1="0" y2="0">
+                            <stop offset="0" stop-color="#22d3ee" />
+                            <stop offset=".5" stop-color="#a78bfa" />
+                            <stop offset="1" stop-color="#f472b6" />
+                        </linearGradient>
+                        <linearGradient id="lossFill" x1="0" x2="0" y1="0" y2="1">
+                            <stop offset="0" stop-color="#fb7185" stop-opacity=".35" />
+                            <stop offset="1" stop-color="#fb7185" stop-opacity="0" />
+                        </linearGradient>
+                        <pattern id="scanPat" width="3" height="3" patternUnits="userSpaceOnUse">
+                            <rect width="3" height="1" fill="#ffffff" opacity=".05" />
+                        </pattern>
+                        <clipPath id="screenClip">
+                            <rect x="156" y="28" width="158" height="92" rx="2" />
+                        </clipPath>
+                    </defs>
+
+                    <!-- lamp + light cone -->
+                    <polygon class="lamp-cone" points="112,74 60,135 170,135" fill="var(--c-amber)" />
                     <path d="M72 134 L72 90 L108 58" stroke="var(--g-400)" stroke-width="5" stroke-linecap="round"
                         stroke-linejoin="round" />
-                    <path d="M104 46 L132 64 L118 82 L94 60 Z" fill="var(--g-300)" />
-                    <rect x="176" y="54" width="112" height="68" rx="4" fill="var(--g-800)" />
-                    <rect x="184" y="62" width="96" height="6" rx="2" fill="var(--g-500)" />
-                    <rect x="184" y="74" width="72" height="5" rx="2" fill="var(--g-600)" />
-                    <rect x="184" y="85" width="84" height="5" rx="2" fill="var(--g-600)" />
-                    <rect x="220" y="122" width="24" height="12" fill="var(--g-700)" />
-                    <rect x="206" y="130" width="52" height="5" rx="2" fill="var(--g-800)" />
+                    <path d="M104 46 L132 64 L118 82 L94 60 Z" fill="var(--c-amber)" />
+                    <circle cx="111" cy="72" r="3" fill="#fff7d6" class="lamp-bulb" />
+
+                    <!-- monitor -->
+                    <rect x="150" y="22" width="170" height="104" rx="6" fill="var(--g-800)" stroke="var(--c-cyan)"
+                        stroke-opacity=".55" stroke-width="1.5" class="monitor-frame" />
+                    <rect x="156" y="28" width="158" height="92" rx="2" fill="#050816" />
+                    <g clip-path="url(#screenClip)" class="screen">
+                        <!-- title bar -->
+                        <text x="160" y="36.5" class="t-mono" font-size="6" fill="#22d3ee">▸ train.py <tspan
+                                fill="#64748b" id="trRun">· run 01</tspan></text>
+                        <circle cx="282" cy="34.4" r="2" fill="#34d399" class="blink" id="trDot" />
+                        <text x="310" y="36.5" class="t-mono" font-size="5.6" fill="#34d399" text-anchor="end"
+                            id="trStatus">RUNNING</text>
+                        <line x1="156" y1="40" x2="314" y2="40" stroke="#1e293b" stroke-width="1" />
+
+                        <!-- chart grid -->
+                        <g stroke="#1e293b" stroke-width=".6">
+                            <line x1="160" y1="44" x2="252" y2="44" />
+                            <line x1="160" y1="56" x2="252" y2="56" />
+                            <line x1="160" y1="68" x2="252" y2="68" />
+                            <line x1="160" y1="80" x2="252" y2="80" />
+                            <line x1="160" y1="92" x2="252" y2="92" stroke="#334155" />
+                            <line x1="160" y1="44" x2="160" y2="92" stroke="#334155" />
+                        </g>
+                        <path id="lossArea" d="" fill="url(#lossFill)" />
+                        <polyline id="valLine" points="" stroke="#a78bfa" stroke-width="1.1" stroke-dasharray="2 1.5"
+                            fill="none" stroke-linejoin="round" />
+                        <polyline id="lossLine" points="" stroke="#fb7185" stroke-width="1.5" fill="none"
+                            stroke-linejoin="round" stroke-linecap="round" />
+                        <polyline id="accLine" points="" stroke="#34d399" stroke-width="1.5" fill="none"
+                            stroke-linejoin="round" stroke-linecap="round" />
+                        <circle id="lossHead" cx="160" cy="92" r="1.8" fill="#fb7185" class="head" />
+                        <circle id="accHead" cx="160" cy="92" r="1.8" fill="#34d399" class="head" />
+
+                        <!-- legend -->
+                        <g class="t-mono" font-size="4.2">
+                            <rect x="163" y="46" width="5" height="1.6" fill="#fb7185" />
+                            <text x="170" y="48" fill="#94a3b8">loss</text>
+                            <rect x="184" y="46" width="5" height="1.6" fill="#a78bfa" />
+                            <text x="191" y="48" fill="#94a3b8">val</text>
+                            <rect x="202" y="46" width="5" height="1.6" fill="#34d399" />
+                            <text x="209" y="48" fill="#94a3b8">acc</text>
+                        </g>
+
+                        <!-- metrics -->
+                        <g class="t-mono">
+                            <text x="258" y="50" font-size="4.6" fill="#64748b">EPOCH</text>
+                            <text x="258" y="59" font-size="8.4" font-weight="700" fill="#22d3ee"
+                                id="trEpoch">000/100</text>
+                            <text x="258" y="68" font-size="4.6" fill="#64748b">LOSS</text>
+                            <text x="258" y="77" font-size="8.4" font-weight="700" fill="#fb7185"
+                                id="trLoss">2.300</text>
+                            <text x="258" y="86" font-size="4.6" fill="#64748b">ACC</text>
+                            <text x="258" y="95" font-size="8.4" font-weight="700" fill="#34d399"
+                                id="trAcc">10.0%</text>
+                        </g>
+
+                        <!-- GPU util -->
+                        <text x="160" y="101.5" class="t-mono" font-size="4.6" fill="#64748b">GPU</text>
+                        <rect x="172" y="98.4" width="62" height="3.4" rx="1.7" fill="#1e293b" />
+                        <rect x="172" y="98.4" width="56" height="3.4" rx="1.7" fill="#fbbf24" id="trGpu" />
+                        <text x="238" y="101.5" class="t-mono" font-size="4.6" fill="#fbbf24" id="trGpuTxt">92%</text>
+                        <text x="310" y="101.5" class="t-mono" font-size="4.6" fill="#64748b" text-anchor="end"
+                            id="trLr">lr 3.0e-4</text>
+
+                        <!-- progress -->
+                        <rect x="160" y="105" width="150" height="4.6" rx="2.3" fill="#1e293b" />
+                        <rect x="160" y="105" width="0" height="4.6" rx="2.3" fill="url(#progGrad)" id="trProg" />
+                        <text x="160" y="116.5" class="t-mono" font-size="4.4" fill="#94a3b8" id="trLog">» initializing
+                            model weights…</text>
+
+                        <!-- saved overlay -->
+                        <g id="trSaved" class="saved">
+                            <rect x="156" y="28" width="158" height="92" fill="#050816" opacity=".86" />
+                            <circle cx="235" cy="64" r="12" fill="none" stroke="#34d399" stroke-width="2" />
+                            <path d="M229 64 l4 4 8 -8" stroke="#34d399" stroke-width="2.4" fill="none"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <text x="235" y="89" class="t-mono" font-size="7.5" font-weight="700" fill="#34d399"
+                                text-anchor="middle">MODEL SAVED</text>
+                            <text x="235" y="99" class="t-mono" font-size="4.8" fill="#94a3b8" text-anchor="middle"
+                                id="trSavedTxt">best_acc 99.1% · ckpt.pt</text>
+                        </g>
+                        <!-- scanlines -->
+                        <rect x="156" y="28" width="158" height="92" class="scan" />
+                    </g>
+                    <rect x="225" y="126" width="20" height="9" fill="var(--g-700)" />
+                    <rect x="208" y="131" width="54" height="4" rx="2" fill="var(--g-800)" />
+
+                    <!-- desk -->
                     <rect x="10" y="135" width="335" height="14" fill="var(--g-100)" stroke="var(--g-300)"
                         stroke-width="1" />
+                    <rect x="10" y="135" width="335" height="2" fill="var(--c-cyan)" opacity=".55" />
                     <rect x="10" y="149" width="50" height="106" fill="var(--g-300)" />
                     <rect x="60" y="149" width="96" height="106" fill="var(--g-100)" stroke="var(--g-300)"
                         stroke-width="1" />
                     <line x1="60" y1="184" x2="156" y2="184" stroke="var(--g-300)" stroke-width="2" />
                     <line x1="60" y1="219" x2="156" y2="219" stroke="var(--g-300)" stroke-width="2" />
-                    <rect x="98" y="164" width="20" height="4" rx="2" fill="var(--g-700)" />
-                    <rect x="98" y="199" width="20" height="4" rx="2" fill="var(--g-700)" />
-                    <rect x="98" y="234" width="20" height="4" rx="2" fill="var(--g-700)" />
+                    <rect x="98" y="164" width="20" height="4" rx="2" fill="var(--c-cyan)" />
+                    <rect x="98" y="199" width="20" height="4" rx="2" fill="var(--c-violet)" />
+                    <rect x="98" y="234" width="20" height="4" rx="2" fill="var(--c-rose)" />
+                    <!-- chair -->
                     <rect x="156" y="149" width="174" height="36" fill="var(--g-800)" />
-                    <rect x="296" y="108" width="76" height="96" rx="6" fill="var(--g-800)" />
-                    <rect x="296" y="108" width="10" height="96" rx="3" fill="var(--g-500)" />
-                    <rect x="234" y="196" width="128" height="14" rx="4" fill="var(--g-800)" />
-                    <rect x="252" y="168" width="38" height="8" rx="4" fill="var(--g-500)" />
-                    <line x1="274" y1="210" x2="254" y2="256" stroke="var(--g-800)" stroke-width="8"
+                    <rect x="330" y="108" width="76" height="96" rx="6" fill="var(--g-800)" />
+                    <rect x="330" y="108" width="10" height="96" rx="3" fill="var(--c-violet)" />
+                    <rect x="262" y="196" width="128" height="14" rx="4" fill="var(--g-800)" />
+                    <rect x="280" y="168" width="38" height="8" rx="4" fill="var(--c-violet)" opacity=".8" />
+                    <line x1="302" y1="210" x2="282" y2="256" stroke="var(--g-800)" stroke-width="8"
                         stroke-linecap="round" />
-                    <line x1="312" y1="210" x2="306" y2="256" stroke="var(--g-800)" stroke-width="8"
+                    <line x1="340" y1="210" x2="334" y2="256" stroke="var(--g-800)" stroke-width="8"
                         stroke-linecap="round" />
-                    <line x1="344" y1="210" x2="362" y2="256" stroke="var(--g-800)" stroke-width="8"
+                    <line x1="372" y1="210" x2="390" y2="256" stroke="var(--g-800)" stroke-width="8"
                         stroke-linecap="round" />
                 </svg>
             </div>
 
             <!-- WHITEBOARD (About) -->
             <div class="lab-object obj-board" id="obj-board" data-station="about" role="button" tabindex="0"
-                aria-label="Whiteboard — about and research">
+                style="--st: var(--c-violet)" aria-label="Whiteboard — about and research">
                 <span class="tooltip">About &amp; Research<small>First-principles math &amp; AI</small></span>
                 <svg viewBox="0 0 320 175" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="4" y="4" width="312" height="167" rx="4" fill="var(--g-400)" stroke="var(--g-500)"
-                        stroke-width="1" />
+                    <rect x="4" y="4" width="312" height="167" rx="4" fill="var(--g-400)" stroke="var(--c-violet)"
+                        stroke-opacity=".6" stroke-width="1.5" />
                     <rect x="13" y="13" width="294" height="149" fill="var(--g-100)" />
-                    <g stroke="var(--g-500)" stroke-width="2" fill="none" stroke-linecap="round">
-                        <circle cx="46" cy="58" r="14" />
-                        <rect x="42" y="34" width="8" height="10" />
-                        <path d="M74 58 H88 M81 51 V65" />
-                        <path d="M104 36 H114 L124 72 H94 Z" />
-                        <path d="M138 54 H150 M138 62 H150" />
-                        <polygon points="88,136 168,136 168,90" />
-                        <polygon points="222,36 236,44 236,60 222,68 208,60 208,44" />
-                        <polygon points="250,36 264,44 264,60 250,68 236,60 236,44" />
-                        <polygon points="236,60 250,68 250,84 236,92 222,84 222,68" />
-                        <circle cx="218" cy="110" r="8" />
-                        <circle cx="252" cy="128" r="14" />
-                        <circle cx="214" cy="138" r="6" />
-                        <line x1="225" y1="114" x2="240" y2="122" />
-                        <line x1="220" y1="136" x2="238" y2="132" />
+                    <g stroke-width="2" fill="none" stroke-linecap="round">
+                        <g stroke="var(--c-cyan)">
+                            <circle cx="46" cy="58" r="14" />
+                            <rect x="42" y="34" width="8" height="10" />
+                        </g>
+                        <path d="M74 58 H88 M81 51 V65" stroke="var(--c-amber)" />
+                        <path d="M104 36 H114 L124 72 H94 Z" stroke="var(--c-rose)" />
+                        <path d="M138 54 H150 M138 62 H150" stroke="var(--c-amber)" />
+                        <polygon points="88,136 168,136 168,90" stroke="var(--c-blue)" />
+                        <path d="M150 136 A18 18 0 0 1 154 124" stroke="var(--c-blue)" stroke-width="1.4" />
+                        <g stroke="var(--c-emerald)">
+                            <polygon points="222,36 236,44 236,60 222,68 208,60 208,44" />
+                            <polygon points="250,36 264,44 264,60 250,68 236,60 236,44" />
+                            <polygon points="236,60 250,68 250,84 236,92 222,84 222,68" />
+                        </g>
+                        <!-- tiny neural graph with flowing signal -->
+                        <g stroke="var(--c-violet)">
+                            <circle cx="218" cy="110" r="8" />
+                            <circle cx="252" cy="128" r="14" />
+                            <circle cx="214" cy="138" r="6" />
+                        </g>
+                        <line x1="225" y1="114" x2="240" y2="122" stroke="var(--c-violet)" class="flow" />
+                        <line x1="220" y1="136" x2="238" y2="132" stroke="var(--c-violet)" class="flow" />
+                        <path d="M30 150 Q60 100 90 122 T150 92" stroke="var(--c-rose)" stroke-width="1.6"
+                            class="flow" />
                     </g>
+                    <text x="190" y="158" font-size="10" fill="var(--c-violet)" class="t-mono" font-weight="600">y =
+                        σ(Wx + b)</text>
+                    <circle cx="252" cy="128" r="4" fill="var(--c-violet)" class="pulse" />
                 </svg>
             </div>
 
             <!-- CABINET (Publications) -->
             <div class="lab-object obj-cabinet" id="obj-cabinet" data-station="publications" role="button" tabindex="0"
-                aria-label="Cabinet — publications and patents">
-                <span class="tooltip">Publications &amp; Patents<small>Journal, Patent &amp; tracks</small></span>
+                style="--st: var(--c-emerald)" aria-label="Cabinet — publications">
+                <span class="tooltip">Publications &amp; Research<small>Peer-reviewed journal paper</small></span>
                 <svg viewBox="0 0 260 405" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="4" y="4" width="252" height="384" rx="3" fill="var(--g-400)" stroke="var(--g-500)"
-                        stroke-width="1" />
+                    <rect x="4" y="4" width="252" height="384" rx="3" fill="var(--g-400)" stroke="var(--c-emerald)"
+                        stroke-opacity=".55" stroke-width="1.5" />
                     <rect x="18" y="388" width="26" height="14" fill="var(--g-600)" />
                     <rect x="216" y="388" width="26" height="14" fill="var(--g-600)" />
                     <rect x="16" y="18" width="108" height="354" fill="var(--g-700)" />
                     <rect x="136" y="18" width="108" height="354" fill="var(--g-700)" />
-                    <g fill="var(--g-500)">
-                        <rect x="24" y="28" width="14" height="66" />
-                        <rect x="56" y="24" width="16" height="70" />
-                        <rect x="74" y="38" width="12" height="56" />
-                    </g>
+                    <!-- inner shelf light -->
+                    <rect x="16" y="18" width="228" height="3" fill="var(--c-emerald)" opacity=".7" class="shelf-led" />
+                    <rect x="24" y="28" width="14" height="66" fill="var(--c-blue)" />
+                    <rect x="40" y="34" width="12" height="60" fill="var(--c-amber)" />
+                    <rect x="56" y="24" width="16" height="70" fill="var(--c-rose)" />
+                    <rect x="74" y="38" width="12" height="56" fill="var(--c-cyan)" />
+                    <rect x="150" y="30" width="60" height="64" rx="2" fill="var(--g-100)" opacity=".9" />
+                    <rect x="158" y="40" width="44" height="4" rx="2" fill="var(--c-emerald)" />
+                    <rect x="158" y="50" width="36" height="3" rx="1.5" fill="var(--g-500)" />
+                    <rect x="158" y="58" width="40" height="3" rx="1.5" fill="var(--g-500)" />
+                    <rect x="158" y="66" width="30" height="3" rx="1.5" fill="var(--g-500)" />
                     <rect x="16" y="94" width="228" height="9" fill="var(--g-600)" />
-                    <g fill="var(--g-400)">
-                        <rect x="22" y="122" width="14" height="52" />
-                        <rect x="38" y="122" width="14" height="52" />
-                        <rect x="54" y="122" width="14" height="52" />
-                        <rect x="70" y="122" width="14" height="52" />
-                        <rect x="86" y="122" width="14" height="52" />
-                    </g>
-                    <rect x="172" y="126" width="24" height="48" rx="4" fill="var(--g-300)" />
-                    <rect x="164" y="168" width="40" height="6" fill="var(--g-500)" />
+                    <rect x="22" y="122" width="14" height="52" fill="var(--c-violet)" />
+                    <rect x="38" y="122" width="14" height="52" fill="var(--c-emerald)" />
+                    <rect x="54" y="122" width="14" height="52" fill="var(--c-blue)" />
+                    <rect x="70" y="122" width="14" height="52" fill="var(--c-amber)" />
+                    <rect x="86" y="122" width="14" height="52" fill="var(--c-rose)" />
+                    <!-- trophy -->
+                    <path d="M172 126 H196 V146 C196 156 172 156 172 146 Z" fill="var(--c-amber)" />
+                    <rect x="181" y="154" width="6" height="10" fill="var(--c-amber)" />
+                    <rect x="164" y="164" width="40" height="10" fill="var(--g-500)" />
                     <rect x="16" y="174" width="228" height="9" fill="var(--g-600)" />
-                    <circle cx="164" cy="238" r="16" fill="var(--g-400)" />
-                    <circle cx="210" cy="238" r="16" fill="var(--g-300)" />
+                    <circle cx="164" cy="238" r="16" fill="var(--c-cyan)" opacity=".85" />
+                    <circle cx="210" cy="238" r="16" fill="var(--c-emerald)" opacity=".85" />
+                    <path d="M150 238 H178 M164 224 C156 232 156 244 164 252 C172 244 172 232 164 224" stroke="#ffffff"
+                        stroke-opacity=".35" stroke-width="1.2" />
                     <rect x="16" y="256" width="228" height="9" fill="var(--g-600)" />
-                    <g fill="var(--g-500)">
-                        <rect x="24" y="294" width="16" height="66" />
-                        <rect x="42" y="294" width="16" height="66" />
-                        <rect x="180" y="294" width="16" height="66" />
-                        <rect x="200" y="294" width="16" height="66" />
-                    </g>
+                    <rect x="24" y="294" width="16" height="66" fill="var(--c-rose)" />
+                    <rect x="42" y="294" width="16" height="66" fill="var(--c-violet)" />
+                    <rect x="180" y="294" width="16" height="66" fill="var(--c-blue)" />
+                    <rect x="200" y="294" width="16" height="66" fill="var(--c-amber)" />
                     <polygon points="16,18 90,18 16,140" fill="#ffffff" opacity="0.06" />
                     <polygon points="136,18 210,18 136,140" fill="#ffffff" opacity="0.06" />
                     <rect x="118" y="182" width="5" height="32" rx="2" fill="var(--g-900)" />
@@ -236,7 +367,7 @@
 
             <!-- SHELF (Tech Stack) -->
             <div class="lab-object obj-shelf" id="obj-shelf" data-station="stack" role="button" tabindex="0"
-                aria-label="Flask shelf — tech stack">
+                style="--st: var(--c-blue)" aria-label="Flask shelf — tech stack">
                 <span class="tooltip">Tech Stack &amp; Instruments<small>Python, PyTorch, Jetson…</small></span>
                 <svg viewBox="0 0 265 405" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <rect x="6" y="4" width="10" height="396" fill="var(--g-400)" />
@@ -245,69 +376,113 @@
                     <rect x="6" y="168" width="253" height="8" fill="var(--g-400)" />
                     <rect x="6" y="276" width="253" height="8" fill="var(--g-400)" />
                     <rect x="6" y="384" width="253" height="8" fill="var(--g-400)" />
-                    <rect x="30" y="24" width="66" height="30" rx="3" stroke="var(--g-400)" stroke-width="3"
+                    <!-- row 1 -->
+                    <rect x="38" y="20" width="10" height="30" rx="4" fill="var(--c-cyan)" />
+                    <rect x="56" y="20" width="10" height="30" rx="4" fill="var(--c-violet)" />
+                    <rect x="74" y="20" width="10" height="30" rx="4" fill="var(--c-rose)" />
+                    <rect x="30" y="24" width="66" height="30" rx="3" stroke="var(--g-500)" stroke-width="3"
                         fill="none" />
-                    <rect x="38" y="20" width="10" height="30" rx="4" fill="var(--g-300)" />
-                    <rect x="56" y="20" width="10" height="30" rx="4" fill="var(--g-300)" />
-                    <rect x="74" y="20" width="10" height="30" rx="4" fill="var(--g-300)" />
-                    <path d="M126 16 H134 L148 54 H112 Z" fill="var(--g-300)" />
-                    <path d="M172 16 H180 L194 54 H158 Z" fill="var(--g-400)" />
-                    <path d="M216 16 H224 L238 54 H202 Z" fill="var(--g-300)" />
-                    <path d="M40 110 H50 L68 168 H22 Z" fill="var(--g-300)" />
-                    <path d="M98 110 H108 L126 168 H80 Z" fill="var(--g-400)" />
-                    <circle cx="174" cy="140" r="20" fill="var(--g-300)" />
-                    <circle cx="222" cy="140" r="20" fill="var(--g-400)" />
+                    <path d="M126 16 H134 L148 54 H112 Z" fill="var(--glass-tint)" stroke="var(--g-500)" />
+                    <path d="M119 36 H141 L148 54 H112 Z" fill="var(--c-emerald)" />
+                    <path d="M172 16 H180 L194 54 H158 Z" fill="var(--glass-tint)" stroke="var(--g-500)" />
+                    <path d="M164 32 H188 L194 54 H158 Z" fill="var(--c-amber)" />
+                    <path d="M216 16 H224 L238 54 H202 Z" fill="var(--glass-tint)" stroke="var(--g-500)" />
+                    <path d="M209 38 H231 L238 54 H202 Z" fill="var(--c-blue)" />
+                    <!-- row 2 -->
+                    <path d="M40 110 H50 L68 168 H22 Z" fill="var(--glass-tint)" stroke="var(--g-500)" />
+                    <path d="M31 138 H59 L68 168 H22 Z" fill="var(--c-pink)" />
+                    <path d="M98 110 H108 L126 168 H80 Z" fill="var(--glass-tint)" stroke="var(--g-500)" />
+                    <path d="M88 134 H118 L126 168 H80 Z" fill="var(--c-cyan)" />
+                    <circle cx="174" cy="140" r="20" fill="var(--c-violet)" opacity=".85" />
+                    <circle cx="222" cy="140" r="20" fill="var(--c-emerald)" opacity=".85" />
                     <line x1="146" y1="138" x2="246" y2="138" stroke="var(--g-700)" stroke-width="3" />
-                    <path d="M58 218 H68 L86 276 H40 Z" fill="var(--g-300)" />
-                    <path d="M124 218 H134 L152 276 H106 Z" fill="var(--g-400)" />
-                    <rect x="174" y="244" width="66" height="32" rx="3" stroke="var(--g-400)" stroke-width="3"
+                    <!-- row 3 -->
+                    <path d="M58 218 H68 L86 276 H40 Z" fill="var(--glass-tint)" stroke="var(--g-500)" />
+                    <path d="M49 244 H77 L86 276 H40 Z" fill="var(--c-amber)" />
+                    <path d="M124 218 H134 L152 276 H106 Z" fill="var(--glass-tint)" stroke="var(--g-500)" />
+                    <path d="M115 240 H143 L152 276 H106 Z" fill="var(--c-rose)" />
+                    <rect x="184" y="236" width="10" height="34" rx="4" fill="var(--c-blue)" />
+                    <rect x="202" y="236" width="10" height="34" rx="4" fill="var(--c-emerald)" />
+                    <rect x="220" y="236" width="10" height="34" rx="4" fill="var(--c-amber)" />
+                    <rect x="174" y="244" width="66" height="32" rx="3" stroke="var(--g-500)" stroke-width="3"
                         fill="none" />
-                    <rect x="184" y="236" width="10" height="34" rx="4" fill="var(--g-300)" />
-                    <rect x="202" y="236" width="10" height="34" rx="4" fill="var(--g-300)" />
-                    <rect x="220" y="236" width="10" height="34" rx="4" fill="var(--g-300)" />
-                    <circle cx="52" cy="360" r="20" fill="var(--g-400)" />
-                    <circle cx="106" cy="360" r="20" fill="var(--g-300)" />
-                    <circle cx="160" cy="360" r="20" fill="var(--g-400)" />
-                    <circle cx="214" cy="360" r="20" fill="var(--g-300)" />
+                    <!-- row 4 -->
+                    <circle cx="52" cy="360" r="20" fill="var(--c-cyan)" opacity=".8" />
+                    <circle cx="106" cy="360" r="20" fill="var(--c-rose)" opacity=".8" />
+                    <circle cx="160" cy="360" r="20" fill="var(--c-amber)" opacity=".8" />
+                    <circle cx="214" cy="360" r="20" fill="var(--c-violet)" opacity=".8" />
+                    <g class="bubbles">
+                        <circle cx="130" cy="50" r="2" fill="#fff" class="b1" />
+                        <circle cx="103" cy="160" r="2" fill="#fff" class="b2" />
+                        <circle cx="129" cy="268" r="2" fill="#fff" class="b3" />
+                    </g>
                 </svg>
             </div>
 
             <!-- WORKBENCH (Projects) -->
             <div class="lab-object obj-bench" id="obj-bench" data-station="projects" role="button" tabindex="0"
-                aria-label="Lab workbench — projects">
-                <span class="tooltip">Lab Workbench — Projects<small>Green-Link, ARGUS, StructSense…</small></span>
+                style="--st: var(--c-rose)" aria-label="Lab workbench — projects">
+                <span class="tooltip">Lab Workbench — Projects<small>Term-AI, SPARSHA, StructSense…</small></span>
                 <svg viewBox="0 0 580 265" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- microscope -->
                     <rect x="34" y="128" width="54" height="8" rx="3" fill="var(--g-400)" />
                     <path d="M50 128 C38 110 42 84 62 76" stroke="var(--g-400)" stroke-width="8" stroke-linecap="round"
                         fill="none" />
                     <rect x="52" y="64" width="18" height="36" rx="3" transform="rotate(-14 52 64)"
                         fill="var(--g-800)" />
+                    <circle cx="60" cy="102" r="3" fill="var(--c-cyan)" class="blink" />
                     <rect x="44" y="106" width="32" height="6" fill="var(--g-600)" />
-                    <path d="M110 86 H118 L134 136 H94 Z" fill="var(--g-300)" />
-                    <path d="M158 86 H166 L182 136 H142 Z" fill="var(--g-400)" />
-                    <path d="M206 86 H214 L230 136 H190 Z" fill="var(--g-300)" />
+                    <!-- conical flasks with liquid + bubbles -->
+                    <path d="M110 86 H118 L134 136 H94 Z" fill="var(--glass-tint)" stroke="var(--g-500)" />
+                    <path d="M101.7 112 H126.3 L134 136 H94 Z" fill="var(--c-rose)" />
+                    <path d="M158 86 H166 L182 136 H142 Z" fill="var(--glass-tint)" stroke="var(--g-500)" />
+                    <path d="M149.7 108 H174.3 L182 136 H142 Z" fill="var(--c-violet)" />
+                    <path d="M206 86 H214 L230 136 H190 Z" fill="var(--glass-tint)" stroke="var(--g-500)" />
+                    <path d="M197.7 114 H222.3 L230 136 H190 Z" fill="var(--c-emerald)" />
+                    <g class="bubbles">
+                        <circle cx="112" cy="128" r="2.2" fill="#fff" class="b1" />
+                        <circle cx="118" cy="130" r="1.6" fill="#fff" class="b2" />
+                        <circle cx="160" cy="126" r="2" fill="#fff" class="b3" />
+                        <circle cx="166" cy="130" r="1.5" fill="#fff" class="b1" />
+                        <circle cx="208" cy="128" r="2.2" fill="#fff" class="b2" />
+                        <circle cx="214" cy="130" r="1.6" fill="#fff" class="b3" />
+                    </g>
+                    <!-- burner + stand -->
                     <rect x="242" y="130" width="76" height="6" fill="var(--g-700)" />
                     <rect x="296" y="42" width="6" height="88" fill="var(--g-700)" />
                     <rect x="260" y="54" width="44" height="5" fill="var(--g-700)" />
-                    <path d="M274 126 C264 114 274 96 274 96 C274 96 284 114 274 126 Z" fill="var(--g-500)" />
+                    <path class="flame" d="M274 126 C264 114 274 96 274 96 C274 96 284 114 274 126 Z"
+                        fill="var(--c-amber)" />
+                    <path class="flame inner" d="M274 125 C269 118 274 108 274 108 C274 108 279 118 274 125 Z"
+                        fill="var(--c-cyan)" />
                     <rect x="264" y="124" width="20" height="8" rx="2" fill="var(--g-700)" />
-                    <path d="M270 54 H278 L296 98 H252 Z" fill="var(--g-400)" />
-                    <path d="M274 54 C284 16 346 16 364 56" stroke="var(--g-400)" stroke-width="2.5"
-                        stroke-dasharray="4 3" fill="none" />
-                    <path d="M416 56 C432 24 476 24 494 82" stroke="var(--g-400)" stroke-width="2.5"
-                        stroke-dasharray="4 3" fill="none" />
-                    <circle cx="364" cy="108" r="24" fill="var(--g-400)" />
-                    <rect x="358" y="64" width="12" height="24" fill="#fff" opacity="0.5" />
-                    <circle cx="416" cy="108" r="24" fill="var(--g-300)" />
-                    <rect x="410" y="64" width="12" height="24" fill="#fff" opacity="0.5" />
+                    <path d="M270 54 H278 L296 98 H252 Z" fill="var(--glass-tint)" stroke="var(--g-500)" />
+                    <path d="M263 80 H287 L296 98 H252 Z" fill="var(--c-cyan)" />
+                    <!-- transfer tubes (flowing) -->
+                    <path d="M274 54 C284 16 346 16 364 56" stroke="var(--g-500)" stroke-width="2.5" fill="none" />
+                    <path d="M274 54 C284 16 346 16 364 56" stroke="var(--c-cyan)" stroke-width="2.5"
+                        stroke-dasharray="4 8" fill="none" class="flow" />
+                    <path d="M416 56 C432 24 476 24 494 82" stroke="var(--g-500)" stroke-width="2.5" fill="none" />
+                    <path d="M416 56 C432 24 476 24 494 82" stroke="var(--c-blue)" stroke-width="2.5"
+                        stroke-dasharray="4 8" fill="none" class="flow" />
+                    <!-- round flasks -->
+                    <circle cx="364" cy="108" r="24" fill="var(--c-cyan)" opacity=".85" />
+                    <rect x="358" y="64" width="12" height="24" fill="var(--glass-tint)" stroke="var(--g-500)" />
+                    <circle cx="416" cy="108" r="24" fill="var(--c-blue)" opacity=".85" />
+                    <rect x="410" y="64" width="12" height="24" fill="var(--glass-tint)" stroke="var(--g-500)" />
+                    <circle cx="356" cy="100" r="5" fill="#fff" opacity=".35" />
+                    <circle cx="408" cy="100" r="5" fill="#fff" opacity=".35" />
                     <line x1="334" y1="98" x2="446" y2="98" stroke="var(--g-700)" stroke-width="3" />
-                    <rect x="466" y="102" width="76" height="34" rx="3" stroke="var(--g-400)" stroke-width="3"
+                    <!-- test tube rack -->
+                    <rect x="478" y="92" width="11" height="40" rx="4" fill="var(--c-amber)" />
+                    <rect x="498" y="92" width="11" height="40" rx="4" fill="var(--c-pink)" />
+                    <rect x="518" y="92" width="11" height="40" rx="4" fill="var(--c-emerald)" />
+                    <rect x="466" y="102" width="76" height="34" rx="3" stroke="var(--g-500)" stroke-width="3"
                         fill="none" />
-                    <rect x="478" y="92" width="11" height="40" rx="4" fill="var(--g-500)" />
-                    <rect x="498" y="92" width="11" height="40" rx="4" fill="var(--g-400)" />
-                    <rect x="518" y="92" width="11" height="40" rx="4" fill="var(--g-500)" />
+                    <!-- bench -->
                     <rect x="4" y="136" width="572" height="16" fill="var(--g-100)" stroke="var(--g-300)"
                         stroke-width="1" />
+                    <rect x="4" y="136" width="572" height="2" fill="var(--c-rose)" opacity=".6" />
                     <rect x="22" y="152" width="536" height="34" fill="var(--g-300)" />
                     <rect x="30" y="186" width="14" height="72" fill="var(--g-500)" />
                     <rect x="536" y="186" width="14" height="72" fill="var(--g-500)" />
@@ -318,15 +493,21 @@
         <!-- DOCK -->
         <nav class="dock-wrap" aria-label="Lab console">
             <div class="dock">
-                <button class="dock-btn" data-open="projects">🧪 <span>Projects</span></button>
-                <button class="dock-btn" data-open="publications">📚 <span>Publications</span></button>
-                <button class="dock-btn" data-open="stack">🎛️ <span>Tech Stack</span></button>
-                <button class="dock-btn" data-open="awards">🏆 <span>Awards</span></button>
-                <button class="dock-btn" data-open="about">📐 <span>About</span></button>
-                <button class="dock-btn" data-open="contact">📡 <span>Contact</span></button>
+                <button class="dock-btn" data-open="projects" data-target="obj-bench" style="--st: var(--c-rose)">🧪
+                    <span>Projects</span></button>
+                <button class="dock-btn" data-open="publications" data-target="obj-cabinet"
+                    style="--st: var(--c-emerald)">📚 <span>Publications</span></button>
+                <button class="dock-btn" data-open="stack" data-target="obj-shelf" style="--st: var(--c-blue)">🎛️
+                    <span>Tech Stack</span></button>
+                <button class="dock-btn" data-open="awards" data-target="obj-poster" style="--st: var(--c-amber)">🏆
+                    <span>Awards</span></button>
+                <button class="dock-btn" data-open="about" data-target="obj-board" style="--st: var(--c-violet)">📐
+                    <span>About</span></button>
+                <button class="dock-btn" data-open="contact" data-target="obj-desk" style="--st: var(--c-cyan)">📡
+                    <span>Contact</span></button>
                 <div class="dock-divider"></div>
                 <button class="dock-btn dock-toggle" id="dockBulb" aria-label="Toggle day/night">💡 <span
-                        id="dockBulbLabel">DAY</span></button>
+                        id="dockBulbLabel">NIGHT</span></button>
                 <button class="dock-btn dock-toggle" id="dockFan" aria-label="Cycle fan">🌀 <span
                         id="dockFanLabel">LOW</span></button>
             </div>
@@ -352,13 +533,8 @@
 
     <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="index.js" type="module"></script>
-    <script>(function () { function c() { var b = a.contentDocument || (a.contentWindow && a.contentWindow.document); 
-        if (b) { var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'a6540428eb5947ca',t:'MTc5NjQ4MzgzMQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6540428eb5947ca',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);"; 
-        b.getElementsByTagName('head')[0].appendChild(d) } } if (document.body) 
-        { var a = document.createElement('iframe'); a.height = 1; a.width = 1; a.style.position = 'absolute'; a.style.top = 0; a.style.left = 0; a.style.border = 'none'; a.style.visibility = 'hidden'; document.body.appendChild(a); if ('loading' !== document.readyState) c(); else if (window.addEventListener) document.addEventListener('DOMContentLoaded', c); else { var e = document.onreadystatechange || function () { }; document.onreadystatechange = function (b) 
-        { e(b); 'loading' !== document.readyState && (document.onreadystatechange = e, c()) } } } })();
-        </script>
+    <script src="index.js" defer></script>
+    <script>(function () { function c() { var b = a.contentDocument || (a.contentWindow && a.contentWindow.document); if (b) { var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'a654506fdc3474de',t:'MTc5NjQ4Njk1NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a654506fdc3474de',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);"; b.getElementsByTagName('head')[0].appendChild(d) } } if (document.body) { var a = document.createElement('iframe'); a.height = 1; a.width = 1; a.style.position = 'absolute'; a.style.top = 0; a.style.left = 0; a.style.border = 'none'; a.style.visibility = 'hidden'; document.body.appendChild(a); if ('loading' !== document.readyState) c(); else if (window.addEventListener) document.addEventListener('DOMContentLoaded', c); else { var e = document.onreadystatechange || function () { }; document.onreadystatechange = function (b) { e(b); 'loading' !== document.readyState && (document.onreadystatechange = e, c()) } } } })();</script>
 </body>
 
 </html>
